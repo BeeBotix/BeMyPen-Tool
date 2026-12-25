@@ -1,0 +1,2 @@
+# Natural reading voice (Kokoro). Optional: needs Python 3.11 to 3.13.
+kokoro-onnx>=0.6

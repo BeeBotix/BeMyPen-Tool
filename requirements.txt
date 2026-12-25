@@ -1,0 +1,8 @@
+# BeMyPen - everything needed to run (installed into .venv by install.bat)
+faster-whisper>=1.2
+PyAudioWPatch>=0.2.12 ; sys_platform == "win32"
+numpy
+PySide6-Essentials>=6.6
+pynput>=1.8
+imageio-ffmpeg
+pypdf>=5.0

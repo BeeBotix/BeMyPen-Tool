@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeMyPen - User guide</title>
+<style>
+  :root { --bg:#0B0B0F; --panel:#121217; --field:#18181F; --line:#262631; --text:#ECECF1; --muted:#8E8EA0;
+          --purple:#8B5CF6; --purple-hi:#A78BFA; --purple-bg:#221B3A; --red:#E5484D; --red-hi:#F2676B; --red-bg:#33161A; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "Segoe UI", Inter, Arial, sans-serif; }
+  a { color:var(--purple-hi); }
+  .wrap { display:flex; min-height:100vh; }
+  nav { width:250px; flex:none; background:var(--panel); border-right:1px solid var(--line); padding:26px 0;
+        position:sticky; top:0; height:100vh; overflow:auto; }
+  .brand { display:flex; align-items:center; gap:12px; padding:0 22px 20px; border-bottom:2px solid var(--red); margin-bottom:10px; }
+  .brand img { width:40px; height:40px; image-rendering:pixelated; }
+  .brand b { font-size:19px; display:block; line-height:1.1; }
+  .brand span { color:var(--muted); font-size:13px; }
+  nav a { display:block; padding:9px 22px; color:var(--muted); text-decoration:none; border-left:3px solid transparent; font-size:15px; }
+  nav a:hover { color:var(--text); background:var(--field); border-left-color:var(--red); }
+  main { flex:1; max-width:900px; padding:44px 48px 90px; }
+  h1 { font-size:34px; margin:0 0 6px; }
+  h2 { font-size:23px; margin:54px 0 12px; padding-top:18px; border-top:1px solid var(--line); color:var(--purple-hi); }
+  h3 { font-size:17px; margin:24px 0 6px; }
+  p, li { color:#D6D6DE; }
+  .lead { color:var(--muted); font-size:18px; margin:0 0 26px; }
+  .tag { display:inline-block; background:var(--purple-bg); color:var(--purple-hi); padding:2px 10px; font-size:13px; font-weight:700; letter-spacing:.04em; }
+  .tag.red { background:var(--red-bg); color:var(--red-hi); }
+  .url { display:inline-block; font:600 22px Consolas, monospace; color:var(--purple-hi); background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--red); padding:10px 18px; margin:6px 0 10px; text-decoration:none; }
+  img.shot { width:100%; border:1px solid var(--line); display:block; margin:16px 0 8px; }
+  code, kbd { font-family:Consolas, "Cascadia Mono", monospace; font-size:14px; background:var(--field); border:1px solid var(--line); padding:1px 6px; }
+  kbd { color:var(--purple-hi); }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:15px; }
+  th, td { text-align:left; padding:9px 12px; border:1px solid var(--line); vertical-align:top; }
+  th { background:var(--panel); color:var(--muted); font-size:13px; letter-spacing:.04em; text-transform:uppercase; }
+  .note { background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--purple); padding:12px 16px; margin:16px 0; }
+  .note.red { border-left-color:var(--red); }
+  ol.steps { counter-reset:s; list-style:none; padding:0; }
+  ol.steps li { counter-increment:s; position:relative; padding:6px 0 6px 46px; }
+  ol.steps li::before { content:counter(s); position:absolute; left:0; top:6px; width:30px; height:30px; background:var(--red);
+        color:#fff; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  footer { margin-top:70px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); padding-top:16px; }
+  @media (max-width: 860px) { nav { display:none; } main { padding:28px 20px 70px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="brand"><img src="img/logo.png" alt="BeMyPen logo"><div><b>BeMyPen</b><span>User guide - V2.0.2</span></div></div>
+  <a href="#what">What it does</a>
+  <a href="#install">Install</a>
+  <a href="#notes">Take notes</a>
+  <a href="#record">Record the screen</a>
+  <a href="#library">Library and reading aloud</a>
+  <a href="#tutor">Ask your notes</a>
+  <a href="#web">AI web page and Classroom</a>
+  <a href="#share">Copy and export</a>
+  <a href="#ai">Local AI and models</a>
+  <a href="#gpu">Graphics card</a>
+  <a href="#hotkeys">Hotkeys</a>
+  <a href="#settings">Settings</a>
+  <a href="#privacy">Privacy and files</a>
+  <a href="#remove">Update and uninstall</a>
+  <a href="#help">If something goes wrong</a>
+</nav>
+<main>
+  <span class="tag">V2.0.2</span>
+  <h1>BeMyPen</h1>
+  <p class="lead">Local notes for online meetings and classes. Made by Beebotix.</p>
+
+  <h2 id="what">What it does</h2>
+  <ul>
+    <li>Listens to what comes out of your <b>PC speakers or headphones</b> and writes it down with timestamps while the meeting runs.</li>
+    <li>Records a <b>selected area of the screen</b> with the same sound.</li>
+    <li>Keeps every note in a <b>library</b> where you can read, search and <b>listen</b> to it.</li>
+    <li>A <b>tutor</b> answers questions about your notes, explains topics again and quizzes you.</li>
+    <li>A <b>web page on your own PC</b> gives you a chat, an incognito chat, and a <b>Classroom</b> where "Teacher" teaches you from your own files.</li>
+    <li>Everything runs <b>on this PC</b>. Nothing is uploaded and there is no account.</li>
+  </ul>
+  <img class="shot" src="img/live.png" alt="Live notes page while notes and a screen recording are running">
+
+  <h2 id="install">Install</h2>
+  <ol class="steps">
+    <li>Put the BeMyPen folder somewhere permanent, for example <code>C:\BeMyPen</code> (download the ZIP from Git, or <code>git clone</code> it).</li>
+    <li>Double-click <code>install.bat</code>. If Python is missing it offers to install it, then asks you to run <code>install.bat</code> once more.</li>
+    <li>Answer the two questions: graphics card support (only shown with an NVIDIA card) and which local AI model you want. Both can be skipped and added later.</li>
+    <li>BeMyPen starts and this guide opens. Shortcuts are on the Desktop and in the Start menu.</li>
+  </ol>
+  <div class="note">To keep BeMyPen on the taskbar, right-click the Desktop shortcut and choose <b>Pin to taskbar</b>.
+  To start it with Windows, press <kbd>Win+R</kbd>, type <code>shell:startup</code>, and copy the shortcut into that folder.</div>
+  <p>The same steps install BeMyPen on any other Windows 10 or 11 PC. Models are downloaded on each PC; they are not part of the Git repository.</p>
+
+  <h2 id="notes">Take notes</h2>
+  <ol class="steps">
+    <li>Open the <b>Live notes</b> page and type a title (optional).</li>
+    <li>Press <b>Start notes</b> (or <kbd>Ctrl+Alt+T</kbd>) when the meeting or class starts. The top bar shows LISTENING with a timer.</li>
+    <li>Press <b>Mark</b> (or <kbd>Ctrl+Alt+M</kbd>) whenever something important is said.</li>
+    <li>Press <b>Stop notes</b> at the end. The notes are saved, and if the local AI is installed a summary is added on top.</li>
+  </ol>
+  <p>Text appears about 10 to 30 seconds after it is spoken. The first time, the speech model (about 0.5 GB) is downloaded once.</p>
+  <div class="note">BeMyPen writes down what you <b>hear</b>. Your own voice goes to the microphone, not to the speakers, so it is not in the notes.</div>
+
+  <h2 id="record">Record the screen</h2>
+  <ol class="steps">
+    <li>Press <b>Record screen</b> (or <kbd>Ctrl+Alt+R</kbd>). The screen dims.</li>
+    <li>Drag a rectangle over the part to record. <kbd>Enter</kbd> or a double-click takes the whole screen, <kbd>Esc</kbd> cancels.</li>
+    <li>A <span class="tag red">REC</span> badge with a timer and a red frame stay on screen so you always see what is being recorded. They sit just outside the area, so they are not in the video.</li>
+    <li>Press the button or the hotkey again to stop. The MP4 is saved next to your notes.</li>
+  </ol>
+  <p>Notes come from the sound only. What is shown on screen is in the video, but it is not read into the notes.</p>
+
+  <h2 id="library">Library and reading aloud</h2>
+  <img class="shot" src="img/library.png" alt="Library page with the notes list, the reader and the tutor">
+  <ul>
+    <li>Pick a note on the left. The middle shows the summary and the transcript.</li>
+    <li><b>Read aloud</b> reads the notes with a natural voice, from the top or from the paragraph you clicked. The paragraph being read is highlighted. <b>Stop</b> stops it.</li>
+    <li><b>Brief me</b> reads only the summary. If there is no summary yet, it is written first.</li>
+    <li><b>Summarise</b> writes the summary again.</li>
+    <li><b>Find in notes</b> highlights a word; press <kbd>Enter</kbd> for the next match.</li>
+  </ul>
+  <p>The natural voice (about 340 MB) is downloaded the first time you press Read aloud. Hindi text is read with a Hindi voice.</p>
+
+  <h2 id="tutor">Ask your notes</h2>
+  <p>The panel on the right of the Library is your tutor. It answers from the notes that are open and tells you the time in the transcript where it found the answer.</p>
+  <ul>
+    <li>Type a question and press <kbd>Enter</kbd>, for example "What did the teacher say about the homework?"</li>
+    <li><b>Explain simply</b> teaches the topic again step by step. <b>Quiz me</b> asks questions with answers at the end. <b>Key terms</b> and <b>Action items</b> pull those out.</li>
+    <li><b>Regenerate</b> answers the last question again in different words. <b>Copy answer</b> copies it.</li>
+    <li>When the tutor adds knowledge that was not in the meeting, it starts that part with "Beyond the notes:".</li>
+  </ul>
+  <div class="note red">The tutor is a small AI model running on your PC. It can be wrong. Check important facts in the transcript.</div>
+
+  <h2 id="web">AI web page and Classroom</h2>
+  <p>While BeMyPen is running (also hidden in the tray), open your browser and type:</p>
+  <a class="url" href="http://localhost:7777">http://localhost:7777</a>
+  <p>The same link is on the <b>AI web page</b> screen inside BeMyPen, with buttons to open it, copy it, turn it off, and free the AI's memory.</p>
+  <img class="shot" src="img/web_classroom.png" alt="Classroom on the local AI web page">
+  <table>
+    <tr><th>Page</th><th>What it is for</th></tr>
+    <tr><td>Chat</td><td>Programming help and everyday questions. Conversations are saved in a list. <b>Add files</b> or <b>Add folder</b> attaches your own PDFs, Word, PowerPoint and text files; the AI answers and teaches from them and names the file it used. The speaker icon under an answer reads it aloud.</td></tr>
+    <tr><td>Incognito</td><td>The same chat, but nothing is saved. Gone when you clear, reload or close the page.</td></tr>
+    <tr><td>Chat room</td><td>Two-way voice chat. Click the <b>microphone</b> under the ball and speak; when you stop for a second, BeMyPen answers aloud and listens again. The ball shakes while it speaks; click it to interrupt. Hold the space bar in noisy rooms, add your own files with <b>Add files</b> so it answers from them, pick <b>Talk about</b> a class to speak with Teacher, and <b>Voice: quick</b> if the natural voice is slow on your PC. Not saved.</td></tr>
+    <tr><td>Visualizer</td><td>Describe a picture and your own graphics card draws it. One button installs the picture engine and model (about 7.5 GB, once). On a 4 GB card a picture takes minutes. <b>Start from a picture</b> changes a picture of your own; the result keeps its size. Pictures are saved in the <code>visuals</code> folder.</td></tr>
+    <tr><td>Telegram</td><td>Optional. Add the key of your own Telegram bot, then chat and make pictures from your phone. Only accounts that send an access code made here get answers. What you send in Telegram passes through Telegram's servers; the AI still runs on this PC.</td></tr>
+    <tr><td>Classroom</td><td>Make a class, add your files (PDF, Word, PowerPoint, text, your notes). <b>Teacher</b> teaches from them, answers with the source file, quizzes you, summarises and makes flashcards.</td></tr>
+    <tr><td>Models</td><td>Choose the AI model, download the ready-made ones, or add any <code>.gguf</code> model from a link.</td></tr>
+  </table>
+  <div class="note">Not using it today? Press <b>Turn off</b> on the AI web page screen. The page stops, the choice is remembered, and with the model unloaded the AI uses no memory. The model also unloads by itself after ten idle minutes.</div>
+
+  <h2 id="share">Copy and export</h2>
+  <table>
+    <tr><th>Button</th><th>What you get</th></tr>
+    <tr><td>Copy &gt; Copy notes</td><td>The whole note on the clipboard.</td></tr>
+    <tr><td>Copy &gt; Copy summary only</td><td>Only the summary.</td></tr>
+    <tr><td>Copy &gt; Copy as a prompt for another AI</td><td>The note with a short instruction in front, ready to paste into any AI chat.</td></tr>
+    <tr><td>Export</td><td>Saves the note as Markdown (.md), plain text (.txt) or a web page (.html).</td></tr>
+  </table>
+  <div class="note red">Copying a note into an online AI service sends that text to the service. BeMyPen itself never does this.</div>
+
+  <h2 id="ai">Local AI and models</h2>
+  <p>Summaries and the tutor use an AI model that runs inside BeMyPen with the llama.cpp engine. You never see a command window: BeMyPen starts the engine when needed and stops it again after ten idle minutes.</p>
+  <p>The engine puts as much of the model as fits on your <b>graphics card</b> and keeps the rest in normal memory (<b>RAM</b>). That is why a model bigger than the card's memory still runs, only slower.</p>
+  <table>
+    <tr><th>Model</th><th>Download</th><th>Good for</th></tr>
+    <tr><td>Gemma 3 4B (small)</td><td>2.5 GB</td><td>Fast answers. Fits almost fully on a 4 GB card.</td></tr>
+    <tr><td>Gemma 3 12B (large)</td><td>7.3 GB</td><td>Better answers. Shared between card and RAM; needs 16 GB RAM.</td></tr>
+    <tr><td>Your own</td><td>any size</td><td>Put any <code>.gguf</code> file into <code>models\llm</code>, or paste its link on the Models web page. Pick it with "Use this".</td></tr>
+  </table>
+  <p>Install a model on the <b>System</b> page or on the <b>Models</b> web page. All models live in the one <code>models</code> folder.</p>
+  <img class="shot" src="img/system.png" alt="System page with status and local AI installation">
+
+  <h2 id="gpu">Graphics card</h2>
+  <p>With an NVIDIA card the speech-to-text is several times faster and can use a bigger, more accurate model. Run <code>scripts\install_gpu.bat</code> once (about 1.1 GB). The System page shows whether the card is used.</p>
+  <table>
+    <tr><th>Card memory</th><th>Good speech model (setting <code>"model"</code>)</th></tr>
+    <tr><td>none (processor)</td><td><code>small</code>, or <code>base</code> on a slow PC</td></tr>
+    <tr><td>4 GB (RTX 3050, 3050 Ti)</td><td><code>medium</code> or <code>large-v3-turbo</code></td></tr>
+    <tr><td>6 GB or more</td><td><code>large-v3-turbo</code> or <code>large-v3</code></td></tr>
+  </table>
+  <p>During a meeting the card belongs to the speech model. The local AI is stopped when notes start and gets the card back when you ask it something afterwards.</p>
+
+  <h2 id="hotkeys">Hotkeys</h2>
+  <table>
+    <tr><th>Keys</th><th>Action</th></tr>
+    <tr><td><kbd>Ctrl+Alt+N</kbd></td><td>Show or hide BeMyPen</td></tr>
+    <tr><td><kbd>Ctrl+Alt+T</kbd></td><td>Start or stop notes</td></tr>
+    <tr><td><kbd>Ctrl+Alt+R</kbd></td><td>Start or stop screen recording</td></tr>
+    <tr><td><kbd>Ctrl+Alt+M</kbd></td><td>Mark this moment</td></tr>
+    <tr><td><kbd>Ctrl+Alt+L</kbd></td><td>Open the library</td></tr>
+  </table>
+  <p>The X button of the window only hides BeMyPen to the tray near the clock. Use <b>Quit</b> to close it.</p>
+
+  <h2 id="settings">Settings</h2>
+  <p>System page &gt; <b>Open settings file</b> opens <code>data\config.json</code>. Change it with Notepad and restart BeMyPen.</p>
+  <table>
+    <tr><th>Setting</th><th>Meaning</th></tr>
+    <tr><td><code>model</code></td><td>Speech model: <code>tiny</code>, <code>base</code>, <code>small</code>, <code>medium</code>, <code>large-v3-turbo</code>, <code>large-v3</code>.</td></tr>
+    <tr><td><code>language</code></td><td><code>auto</code>, or a code such as <code>en</code>, <code>hi</code>, <code>ta</code>, <code>te</code>, <code>bn</code>, <code>mr</code>. Setting it is more accurate.</td></tr>
+    <tr><td><code>mixed_languages</code></td><td><code>true</code> when speakers switch language in one meeting.</td></tr>
+    <tr><td><code>translate_to_english</code></td><td><code>true</code> writes the notes in English whatever is spoken.</td></tr>
+    <tr><td><code>vocabulary_hint</code></td><td>Names and special words that should be spelled right.</td></tr>
+    <tr><td><code>device</code>, <code>compute_type</code></td><td><code>auto</code> by default. <code>"device": "cpu"</code> forces the processor; <code>"compute_type": "int8"</code> saves card memory.</td></tr>
+    <tr><td><code>tts</code></td><td><code>voice</code> (<code>af_heart</code>, <code>af_bella</code>, <code>am_michael</code>, <code>bf_emma</code>, <code>bm_george</code>), <code>hindi_voice</code> (<code>hf_alpha</code>, <code>hm_omega</code>), <code>speed</code>.</td></tr>
+    <tr><td><code>web</code></td><td><code>enabled</code> and <code>port</code> of the AI web page (default 7777).</td></tr>
+    <tr><td><code>ai</code></td><td><code>summary_on_stop</code>, <code>model_file</code>, <code>context</code> (how much text the AI can read at once), <code>gpu_layers</code> (<code>auto</code>, a number, or <code>all</code>), <code>idle_minutes</code>, <code>answer_tokens</code>.</td></tr>
+    <tr><td><code>hotkeys</code></td><td>The key combinations.</td></tr>
+    <tr><td><code>notes_dir</code></td><td>Another folder for notes and recordings. Empty means the <code>notes</code> folder.</td></tr>
+    <tr><td><code>screen</code></td><td><code>fps</code> and <code>quality_crf</code> for recordings (lower number = better picture).</td></tr>
+  </table>
+
+  <h2 id="privacy">Privacy and files</h2>
+  <p>BeMyPen has no account and sends nothing about your meetings anywhere. The internet is used only to download these parts once:</p>
+  <table>
+    <tr><th>Part</th><th>Size</th><th>When</th></tr>
+    <tr><td>Speech model</td><td>about 0.5 GB (more for bigger models)</td><td>first Start notes</td></tr>
+    <tr><td>Natural voice</td><td>about 340 MB</td><td>first Read aloud</td></tr>
+    <tr><td>AI engine and model</td><td>2.5 GB or 7.3 GB plus the engine</td><td>when you install the local AI</td></tr>
+    <tr><td>Graphics card libraries</td><td>about 1.1 GB</td><td>when you run install_gpu.bat</td></tr>
+  </table>
+  <p>Your things sit in four plain folders inside the BeMyPen folder: <code>notes</code> (notes and recordings), <code>models</code> (every AI model), <code>classroom</code> (material for Teacher) and <code>data</code> (settings, logs, saved chats). Git ignores all four, so they never leave your PC when the project is pushed.</p>
+  <div class="note red">Tell the other people when you record or transcribe a meeting. In many places and organisations this is required.</div>
+
+  <h2 id="remove">Update and uninstall</h2>
+  <ul>
+    <li><b>Update:</b> put the new <code>BeMyPen.zip</code> into Downloads (or drag it onto <code>update.bat</code>) and double-click <code>update.bat</code>. It replaces only the program files, keeps the old ones in <code>data\backups</code>, and starts BeMyPen again. Your notes, classes, models and settings are kept.</li>
+    <li><b>Uninstall:</b> run <code>uninstall.bat</code>. It removes the shortcuts and the program environment, and asks separately whether to delete the downloaded models and your own things. Then delete the folder.</li>
+  </ul>
+
+  <h2 id="help">If something goes wrong</h2>
+  <table>
+    <tr><th>Problem</th><th>Try this</th></tr>
+    <tr><td>No text appears</td><td>Check that the meeting sound plays through the default speaker or headphones. If you changed the sound device, press Stop notes and Start notes again.</td></tr>
+    <tr><td>Text is far behind</td><td>Use a smaller speech model (<code>"model": "base"</code>) or install graphics card support.</td></tr>
+    <tr><td>Hotkeys do nothing</td><td>They do not work while a program running "as administrator" is in front.</td></tr>
+    <tr><td>The tutor says the AI is not installed</td><td>System page &gt; Install local AI, or the Models web page.</td></tr>
+    <tr><td><code>http://localhost:7777</code> does not open</td><td>BeMyPen must be running (tray icon near the clock), and the page must be turned on (AI web page screen).</td></tr>
+    <tr><td>The AI is slow</td><td>Use the small model. The large one shares the card and RAM and is slower by design.</td></tr>
+    <tr><td>Reading uses a robotic voice</td><td>The natural voice needs Python 3.11 to 3.13. Install Python 3.13 and run install.bat again.</td></tr>
+    <tr><td>Anything else</td><td>Start with <code>scripts\debug.bat</code> and look at <code>data\logs\bemypen.log</code>.</td></tr>
+  </table>
+
+  <footer>BeMyPen V2.0.2 - made by Beebotix. Runs on Windows 10 and 11. More detail on every topic is in the <code>docs</code> folder, starting with <code>docs\README.md</code>.</footer>
+</main>
+</div>
+</body>
+</html>

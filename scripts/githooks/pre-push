@@ -1,0 +1,15 @@
+#!/bin/sh
+# BeMyPen: stops a push that would upload personal files or keys.
+# Switched on with:  git config core.hooksPath scripts/githooks   (check_before_push.bat does that)
+root="$(git rev-parse --show-toplevel)"
+if [ -x "$root/.venv/Scripts/python.exe" ]; then py="$root/.venv/Scripts/python.exe"
+elif command -v python >/dev/null 2>&1; then py=python
+elif command -v python3 >/dev/null 2>&1; then py=python3
+else echo "BeMyPen safety check: Python was not found, the push is stopped. Run check_before_push.bat."; exit 1
+fi
+"$py" "$root/scripts/check_before_push.py" --quiet || {
+  echo ""
+  echo "Push stopped by BeMyPen's safety check. Nothing was uploaded."
+  echo "To push anyway (not advised): git push --no-verify"
+  exit 1
+}

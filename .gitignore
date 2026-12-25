@@ -1,0 +1,95 @@
+# =============================================================================
+# BeMyPen: what Git must never upload.
+#
+# Rule of thumb: the repository holds only what was there BEFORE install.bat ran.
+# Everything that install.bat, a patch or the app adds afterwards is listed here:
+# models (gigabytes), your notes, classes and pictures, settings, keys, the Python
+# environment.
+#
+# Check before a push:   git status --short        (must list only program files)
+#                        git check-ignore -v data/telegram.json models/llm
+# Already committed something by mistake? See "Before you push" in README.md.
+# =============================================================================
+
+# ---- your personal folders: only their small README.txt is in Git ----------
+/notes/*
+!/notes/README.txt
+/models/*
+!/models/README.txt
+/classroom/*
+!/classroom/README.txt
+/visuals/*
+!/visuals/README.txt
+
+# ---- settings, keys, logs, saved chats, backups ----------------------------
+# data/config.json     your settings
+# data/telegram.json   your Telegram bot key and the connected accounts
+# data/chats           saved chats        data/attachments  text of study files
+# data/backups         program files of before an update
+/data/
+
+# ---- keys and secrets, wherever they end up --------------------------------
+telegram.json
+*.key
+*.pem
+*.token
+.env
+.env.*
+secrets.*
+credentials.*
+
+# ---- the private Python environment made by install.bat (hundreds of MB) ---
+/.venv/
+/venv/
+/env/
+
+# ---- AI models and their engines, wherever they end up ---------------------
+*.gguf
+*.ggml
+*.onnx
+*.safetensors
+*.sft
+*.ckpt
+*.pt
+*.pth
+*.bin
+/engine.new/
+/image-engine.new/
+
+# ---- recordings and other large media --------------------------------------
+*.mp4
+*.mkv
+*.webm
+*.avi
+*.mov
+*.wav
+*.mp3
+*.flac
+
+# ---- patch and update files you received (they are tools, not source) ------
+/BeMyPen-patch*.bat
+/BeMyPen*.zip
+*.zip
+*.7z
+*.updating
+*.part
+*.tmp
+
+# ---- Python leftovers ---------------------------------------------------------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# ---- logs, editors, operating system ---------------------------------------
+*.log
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/
+.vscode/
+*.swp
